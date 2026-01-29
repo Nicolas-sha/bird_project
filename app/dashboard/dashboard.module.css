@@ -1,52 +1,72 @@
+/* ===== DASHBOARD - NATURE THEME ===== */
+
 .container {
     padding: 2rem;
     max-width: 1200px;
     margin: 0 auto;
+    min-height: 100vh;
 }
 
+/* ===== HEADER ===== */
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
     flex-wrap: wrap;
     gap: 1rem;
 }
 
 .title {
     margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-/* Header styles removed */
-
+/* ===== GRID ===== */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 2rem;
 }
 
+/* ===== CARDS ===== */
 .card {
     background: var(--card-bg);
-    border-radius: 1rem;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    border: 1px solid rgba(22, 163, 74, 0.08);
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(22, 163, 74, 0.15);
 }
 
+/* ===== IMAGE CONTAINER ===== */
 .imageContainer {
     position: relative;
-    height: 200px;
-    background: #e2e8f0;
+    height: 220px;
+    background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+    overflow: hidden;
 }
 
 .birdImage {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.card:hover .birdImage {
+    transform: scale(1.05);
 }
 
 .placeholderImage {
@@ -55,67 +75,187 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 3rem;
-    color: #94a3b8;
+    font-size: 3.5rem;
+    color: var(--foreground-subtle);
+    background: var(--background-alt);
 }
 
+/* ===== CONFIDENCE BADGE ===== */
 .confidence {
     position: absolute;
-    bottom: 0.5rem;
-    right: 0.5rem;
-    background: rgba(0, 0, 0, 0.7);
+    bottom: 0.75rem;
+    right: 0.75rem;
+    background: var(--gradient-primary);
     color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: 1rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-full);
     font-size: 0.8rem;
-    backdrop-filter: blur(4px);
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
 }
 
+/* ===== CARD CONTENT ===== */
 .cardContent {
     padding: 1.5rem;
 }
 
 .cardContent h2 {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     margin: 0 0 0.25rem 0;
+    color: var(--foreground);
 }
 
 .scientific {
-    color: #64748b;
+    color: var(--foreground-muted);
     font-style: italic;
-    margin-bottom: 1rem;
+    margin: 0 0 1rem 0;
+    font-size: 0.95rem;
 }
 
+/* ===== AUDIO PLAYER ===== */
 .audioPlayer {
     margin-bottom: 1rem;
 }
 
 .audio {
     width: 100%;
-    height: 36px;
+    height: 40px;
+    border-radius: var(--radius-md);
 }
 
+/* Make audio player match theme */
+.audio::-webkit-media-controls-panel {
+    background: var(--background-alt);
+}
+
+/* ===== DATE ===== */
 .date {
-    font-size: 0.8rem;
-    color: #94a3b8;
+    font-size: 0.85rem;
+    color: var(--foreground-subtle);
     text-align: right;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
 }
 
+/* ===== EMPTY STATE ===== */
 .emptyState {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 4rem;
+    padding: 5rem 2rem;
     background: var(--card-bg);
-    border-radius: 1rem;
+    border-radius: var(--radius-xl);
+    border: 2px dashed var(--secondary);
 }
 
+.emptyState p {
+    color: var(--foreground-muted);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.emptyState .icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+/* ===== BUTTONS ===== */
 .primaryBtn {
-    display: inline-block;
-    margin-top: 1rem;
-    background: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--gradient-primary);
     color: white;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
+    padding: 0.9rem 1.8rem;
+    border-radius: var(--radius-md);
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-primary);
+    border: none;
+    cursor: pointer;
+}
+
+.primaryBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+}
+
+.dangerBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all var(--transition-base);
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    cursor: pointer;
+}
+
+.dangerBtn:hover {
+    background: #dc2626;
+    color: white;
+    border-color: #dc2626;
+}
+
+/* ===== STATS BAR ===== */
+.statsBar {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(22, 163, 74, 0.08);
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.statValue {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.statLabel {
+    font-size: 0.85rem;
+    color: var(--foreground-muted);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .header {
+        margin-bottom: 1.5rem;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .statsBar {
+        flex-wrap: wrap;
+    }
 }

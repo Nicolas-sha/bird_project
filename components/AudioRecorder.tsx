@@ -40,6 +40,8 @@ export default function AudioRecorder() {
     }
 
     const startRecording = async () => {
+        const MAX_DURATION = 10 // Maximum 10 secondes d'enregistrement
+
         setAnalysisResult(null) // Reset previous result
         try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
@@ -62,7 +64,17 @@ export default function AudioRecorder() {
 
             setRecordingDuration(0)
             timerRef.current = setInterval(() => {
-                setRecordingDuration(prev => prev + 1)
+                setRecordingDuration(prev => {
+                    const newDuration = prev + 1
+                    // Arrêt automatique après MAX_DURATION secondes
+                    if (newDuration >= MAX_DURATION) {
+                        recorder.stop()
+                        recorder.stream.getTracks().forEach(track => track.stop())
+                        setIsRecording(false)
+                        if (timerRef.current) clearInterval(timerRef.current)
+                    }
+                    return newDuration
+                })
             }, 1000)
 
         } catch (error) {
@@ -95,21 +107,22 @@ export default function AudioRecorder() {
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: '1rem',
+                gap: '1.5rem',
                 padding: '3rem',
                 background: 'var(--card-bg)',
-                borderRadius: '1.5rem',
-                boxShadow: '0 10px 30px -10px rgba(0,0,0,0.1)'
+                borderRadius: 'var(--radius-xl)',
+                boxShadow: 'var(--shadow-lg)',
+                border: '1px solid rgba(22, 163, 74, 0.1)'
             }}>
                 <div className="spinner" style={{
-                    width: '40px',
-                    height: '40px',
-                    border: '4px solid rgba(0,0,0,0.1)',
-                    borderLeftColor: 'var(--primary)',
+                    width: '50px',
+                    height: '50px',
+                    border: '4px solid rgba(22, 163, 74, 0.15)',
+                    borderLeftColor: '#16A34A',
                     borderRadius: '50%',
                     animation: 'spin 1s linear infinite'
                 }} />
-                <p style={{ fontWeight: 'bold', color: 'var(--primary)' }}>Analyse en cours...</p>
+                <p style={{ fontWeight: '600', color: 'var(--primary)', fontSize: '1.1rem' }}>🔍 Analyse en cours...</p>
                 <style jsx>{`
                     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
                 `}</style>
@@ -121,9 +134,10 @@ export default function AudioRecorder() {
     if (analysisResult) {
         const cardStyle = {
             background: 'var(--card-bg)',
-            borderRadius: '1rem',
+            borderRadius: 'var(--radius-lg)',
             padding: '1.5rem',
-            boxShadow: '0 4px 15px rgba(0,0,0,0.1)'
+            boxShadow: 'var(--shadow-md)',
+            border: '1px solid rgba(22, 163, 74, 0.08)'
         }
 
         return (
@@ -157,13 +171,13 @@ export default function AudioRecorder() {
                             position: 'absolute',
                             bottom: '12px',
                             right: '12px',
-                            background: 'rgba(16, 185, 129, 0.95)',
-                            padding: '8px 16px',
-                            borderRadius: '25px',
-                            fontSize: '1rem',
-                            fontWeight: 'bold',
+                            background: 'linear-gradient(135deg, #16A34A 0%, #22c55e 100%)',
+                            padding: '10px 18px',
+                            borderRadius: 'var(--radius-full)',
+                            fontSize: '0.95rem',
+                            fontWeight: '700',
                             color: 'white',
-                            boxShadow: '0 4px 15px rgba(0,0,0,0.3)'
+                            boxShadow: 'var(--shadow-primary)'
                         }}>
                             ✓ {analysisResult.confidence}% de confiance
                         </div>
@@ -180,10 +194,11 @@ export default function AudioRecorder() {
                                 color: 'var(--primary)',
                                 fontSize: '0.9rem',
                                 marginTop: '0.5rem',
-                                background: 'rgba(14, 165, 233, 0.1)',
+                                background: 'rgba(22, 163, 74, 0.1)',
                                 display: 'inline-block',
-                                padding: '0.3rem 1rem',
-                                borderRadius: '20px'
+                                padding: '0.4rem 1.2rem',
+                                borderRadius: 'var(--radius-full)',
+                                fontWeight: '500'
                             }}>
                                 {analysisResult.family}
                             </p>
@@ -194,10 +209,10 @@ export default function AudioRecorder() {
                     {analysisResult.funFacts && (
                         <div style={{
                             margin: '0 1.5rem 1.5rem 1.5rem',
-                            background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(16, 185, 129, 0.15))',
-                            padding: '1rem',
-                            borderRadius: '0.75rem',
-                            border: '1px solid rgba(14, 165, 233, 0.3)'
+                            background: 'linear-gradient(135deg, rgba(22, 163, 74, 0.1), rgba(162, 173, 145, 0.15))',
+                            padding: '1.25rem',
+                            borderRadius: 'var(--radius-md)',
+                            border: '1px solid rgba(22, 163, 74, 0.2)'
                         }}>
                             <div style={{ fontWeight: '600', marginBottom: '0.5rem', color: 'var(--primary)', fontSize: '0.9rem' }}>
                                 💡 Le saviez-vous ?
@@ -216,17 +231,17 @@ export default function AudioRecorder() {
                                 setRecordingDuration(0)
                             }}
                             style={{
-                                background: 'var(--primary)',
+                                background: 'linear-gradient(135deg, #16A34A 0%, #22c55e 100%)',
                                 color: 'white',
                                 border: 'none',
                                 padding: '1rem 2rem',
-                                borderRadius: '1rem',
+                                borderRadius: 'var(--radius-md)',
                                 fontSize: '1rem',
-                                fontWeight: 'bold',
+                                fontWeight: '700',
                                 cursor: 'pointer',
                                 width: '100%',
                                 transition: 'all 0.2s',
-                                boxShadow: '0 4px 15px rgba(14, 165, 233, 0.3)'
+                                boxShadow: 'var(--shadow-primary)'
                             }}
                         >
                             🎙️ Nouvel Enregistrement
@@ -461,32 +476,53 @@ export default function AudioRecorder() {
             gap: '2rem',
             padding: '3rem 2rem',
             background: 'var(--card-bg)',
-            borderRadius: '2rem',
-            boxShadow: '0 10px 30px -10px rgba(0,0,0,0.1)',
+            borderRadius: 'var(--radius-xl)',
+            boxShadow: 'var(--shadow-lg)',
             width: '100%',
-            maxWidth: '400px',
-            transition: 'all 0.3s'
+            maxWidth: '420px',
+            transition: 'all 0.3s',
+            border: '1px solid rgba(22, 163, 74, 0.1)'
         }}>
+            <div style={{ textAlign: 'center', marginBottom: '0.5rem' }}>
+                <h2 style={{
+                    margin: 0,
+                    fontSize: '1.5rem',
+                    fontWeight: '700',
+                    background: 'linear-gradient(135deg, #16A34A 0%, #22c55e 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                }}>
+                    🐦 Identifier un oiseau
+                </h2>
+                <p style={{ margin: '0.5rem 0 0 0', color: 'var(--foreground-muted)', fontSize: '0.95rem' }}>
+                    Enregistrez le chant pour l'analyser
+                </p>
+            </div>
+
             <div
                 onClick={isRecording ? stopRecording : startRecording}
                 style={{
-                    width: '120px',
-                    height: '120px',
+                    width: '130px',
+                    height: '130px',
                     borderRadius: '50%',
-                    background: isRecording ? '#ef4444' : 'var(--primary)', // Red when recording, Blue when idle
+                    background: isRecording
+                        ? 'linear-gradient(135deg, #dc2626, #ef4444)'
+                        : 'linear-gradient(135deg, #16A34A, #22c55e)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
-                    boxShadow: isRecording ? '0 0 0 20px rgba(239, 68, 68, 0.2)' : '0 10px 20px rgba(14, 165, 233, 0.3)',
+                    boxShadow: isRecording
+                        ? '0 0 0 20px rgba(220, 38, 38, 0.15), 0 8px 25px rgba(220, 38, 38, 0.3)'
+                        : '0 8px 30px rgba(22, 163, 74, 0.3)',
                     transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                    transform: isRecording ? 'scale(1.1)' : 'scale(1)'
+                    transform: isRecording ? 'scale(1.08)' : 'scale(1)'
                 }}
             >
                 {isRecording ? (
-                    <div style={{ width: '30px', height: '30px', borderRadius: '6px', background: 'white' }} />
+                    <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'white' }} />
                 ) : (
-                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="55" height="55" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
                         <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                         <line x1="12" x2="12" y1="19" y2="22" />
@@ -495,11 +531,22 @@ export default function AudioRecorder() {
             </div>
 
             <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: '2.5rem', fontWeight: '800', fontVariantNumeric: 'tabular-nums', color: 'var(--foreground)' }}>
+                <div style={{
+                    fontSize: '3rem',
+                    fontWeight: '800',
+                    fontVariantNumeric: 'tabular-nums',
+                    color: isRecording ? '#dc2626' : 'var(--foreground)',
+                    lineHeight: 1
+                }}>
                     {formatTime(recordingDuration)}
                 </div>
-                <p style={{ marginTop: '0.5rem', color: isRecording ? '#ef4444' : '#64748b', fontWeight: '500' }}>
-                    {isRecording ? 'Enregistrement en cours...' : 'Appuyez pour enregistrer'}
+                <p style={{
+                    marginTop: '0.75rem',
+                    color: isRecording ? '#dc2626' : 'var(--foreground-muted)',
+                    fontWeight: '500',
+                    fontSize: '0.95rem'
+                }}>
+                    {isRecording ? '🔴 Enregistrement en cours... (max 10s)' : '🎙️ Appuyez pour enregistrer'}
                 </p>
             </div>
         </div>

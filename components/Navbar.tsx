@@ -9,26 +9,26 @@ export default function Navbar({ user }: { user: any }) {
     const pathname = usePathname()
     const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-    // Close menu when clicking a link
     const handleLinkClick = () => {
         setIsMenuOpen(false)
     }
 
-    // Toggle menu
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen)
     }
 
-    if (!user) return null // Don't show navbar if not logged in (or maybe show public links?)
+    if (!user) return null
 
     return (
         <nav style={{
             background: 'var(--card-bg)',
-            borderBottom: '1px solid rgba(0,0,0,0.1)',
-            padding: '1rem 2rem',
+            borderBottom: '1px solid rgba(22, 163, 74, 0.1)',
+            padding: '0.875rem 2rem',
             position: 'sticky',
             top: 0,
-            zIndex: 100
+            zIndex: 100,
+            backdropFilter: 'blur(8px)',
+            boxShadow: 'var(--shadow-sm)'
         }}>
             <div style={{
                 display: 'flex',
@@ -38,55 +38,77 @@ export default function Navbar({ user }: { user: any }) {
                 margin: '0 auto'
             }}>
                 <Link href="/" style={{
-                    fontSize: '1.5rem',
-                    fontWeight: 'bold',
+                    fontSize: '1.4rem',
+                    fontWeight: '800',
                     textDecoration: 'none',
-                    color: 'var(--foreground)',
+                    background: 'linear-gradient(135deg, #16A34A 0%, #22c55e 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.5rem'
+                    gap: '0.5rem',
+                    letterSpacing: '-0.02em'
                 }}>
-                    BirdApp 🦜
+                    🐦 BirdApp
                 </Link>
 
                 {/* Desktop Menu */}
-                <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }} className="desktop-menu">
+                <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }} className="desktop-menu">
                     <Link
                         href="/"
                         style={{
                             textDecoration: 'none',
-                            color: pathname === '/' ? 'var(--primary)' : 'var(--foreground)',
-                            fontWeight: pathname === '/' ? 'bold' : 'normal'
+                            color: pathname === '/' ? 'var(--primary)' : 'var(--foreground-muted)',
+                            fontWeight: pathname === '/' ? '600' : '500',
+                            padding: '0.5rem 1rem',
+                            borderRadius: 'var(--radius-md)',
+                            background: pathname === '/' ? 'rgba(22, 163, 74, 0.1)' : 'transparent',
+                            transition: 'all 150ms ease'
                         }}
                     >
-                        Enregistrer
+                        🎙️ Enregistrer
                     </Link>
                     <Link
                         href="/dashboard"
                         style={{
                             textDecoration: 'none',
-                            color: pathname.startsWith('/dashboard') ? 'var(--primary)' : 'var(--foreground)',
-                            fontWeight: pathname.startsWith('/dashboard') ? 'bold' : 'normal'
+                            color: pathname.startsWith('/dashboard') ? 'var(--primary)' : 'var(--foreground-muted)',
+                            fontWeight: pathname.startsWith('/dashboard') ? '600' : '500',
+                            padding: '0.5rem 1rem',
+                            borderRadius: 'var(--radius-md)',
+                            background: pathname.startsWith('/dashboard') ? 'rgba(22, 163, 74, 0.1)' : 'transparent',
+                            transition: 'all 150ms ease'
                         }}
                     >
-                        Mes Découvertes
+                        🦜 Mes Découvertes
                     </Link>
 
-                    <div style={{ width: '1px', height: '20px', background: '#ccc' }}></div>
+                    <div style={{
+                        width: '1px',
+                        height: '24px',
+                        background: 'var(--secondary-light)',
+                        margin: '0 0.5rem'
+                    }}></div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                        <span style={{ fontSize: '0.9rem', opacity: 0.8 }}>
-                            {user.user_metadata?.first_name || 'Explorateur'}
+                        <span style={{
+                            fontSize: '0.9rem',
+                            color: 'var(--foreground-muted)',
+                            fontWeight: '500'
+                        }}>
+                            👋 {user.user_metadata?.first_name || 'Explorateur'}
                         </span>
                         <form action={signout}>
                             <button style={{
                                 background: 'transparent',
-                                border: '1px solid #ef4444',
-                                color: '#ef4444',
-                                padding: '0.4rem 0.8rem',
-                                borderRadius: '0.5rem',
+                                border: '2px solid var(--secondary)',
+                                color: 'var(--foreground-muted)',
+                                padding: '0.5rem 1rem',
+                                borderRadius: 'var(--radius-md)',
                                 cursor: 'pointer',
-                                fontSize: '0.85rem'
+                                fontSize: '0.85rem',
+                                fontWeight: '600',
+                                transition: 'all 150ms ease'
                             }}>
                                 Déconnexion
                             </button>
@@ -102,7 +124,8 @@ export default function Navbar({ user }: { user: any }) {
                         background: 'transparent',
                         border: 'none',
                         cursor: 'pointer',
-                        padding: '0.5rem'
+                        padding: '0.5rem',
+                        color: 'var(--foreground)'
                     }}
                 >
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -121,8 +144,8 @@ export default function Navbar({ user }: { user: any }) {
                     paddingTop: '1rem',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '1rem',
-                    borderTop: '1px solid rgba(0,0,0,0.05)',
+                    gap: '0.5rem',
+                    borderTop: '1px solid rgba(22, 163, 74, 0.1)',
                     marginTop: '1rem'
                 }} className="mobile-menu">
                     <Link
@@ -131,11 +154,13 @@ export default function Navbar({ user }: { user: any }) {
                         style={{
                             textDecoration: 'none',
                             color: pathname === '/' ? 'var(--primary)' : 'var(--foreground)',
-                            fontWeight: pathname === '/' ? 'bold' : 'normal',
-                            padding: '0.5rem 0'
+                            fontWeight: pathname === '/' ? '600' : '500',
+                            padding: '0.75rem 1rem',
+                            borderRadius: 'var(--radius-md)',
+                            background: pathname === '/' ? 'rgba(22, 163, 74, 0.1)' : 'transparent'
                         }}
                     >
-                        Enregistrer
+                        🎙️ Enregistrer
                     </Link>
                     <Link
                         href="/dashboard"
@@ -143,29 +168,36 @@ export default function Navbar({ user }: { user: any }) {
                         style={{
                             textDecoration: 'none',
                             color: pathname.startsWith('/dashboard') ? 'var(--primary)' : 'var(--foreground)',
-                            fontWeight: pathname.startsWith('/dashboard') ? 'bold' : 'normal',
-                            padding: '0.5rem 0'
+                            fontWeight: pathname.startsWith('/dashboard') ? '600' : '500',
+                            padding: '0.75rem 1rem',
+                            borderRadius: 'var(--radius-md)',
+                            background: pathname.startsWith('/dashboard') ? 'rgba(22, 163, 74, 0.1)' : 'transparent'
                         }}
                     >
-                        Mes Découvertes
+                        🦜 Mes Découvertes
                     </Link>
 
-                    <div style={{ height: '1px', background: 'rgba(0,0,0,0.1)', margin: '0.5rem 0' }}></div>
+                    <div style={{ height: '1px', background: 'rgba(22, 163, 74, 0.1)', margin: '0.5rem 0' }}></div>
 
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: '0.9rem', opacity: 0.8 }}>
-                            {user.user_metadata?.first_name || 'Explorateur'}
+                    <div style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        padding: '0.5rem 1rem'
+                    }}>
+                        <span style={{ fontSize: '0.9rem', color: 'var(--foreground-muted)' }}>
+                            👋 {user.user_metadata?.first_name || 'Explorateur'}
                         </span>
                         <form action={signout}>
                             <button style={{
-                                background: '#fee2e2',
+                                background: 'rgba(220, 38, 38, 0.1)',
                                 border: 'none',
-                                color: '#ef4444',
-                                padding: '0.4rem 0.8rem',
-                                borderRadius: '0.5rem',
+                                color: '#dc2626',
+                                padding: '0.5rem 1rem',
+                                borderRadius: 'var(--radius-md)',
                                 cursor: 'pointer',
                                 fontSize: '0.85rem',
-                                fontWeight: 'bold'
+                                fontWeight: '600'
                             }}>
                                 Déconnexion
                             </button>
